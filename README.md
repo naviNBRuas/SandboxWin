@@ -17,7 +17,7 @@ The repository is organized as follows:
 ### Security-Focused
 - `moreSecurity.wsb`: High-security environment with networking disabled
 - `GPUSandboxFix.wsb`: Configuration with GPU-related fixes
-- `unkownSoftware.wsb`: Isolated environment for analyzing unknown software
+- `unknownSoftware.wsb`: Isolated environment for analyzing unknown software
 
 ### Development & Testing
 - `.standardDev.wsb`: Secure development environment
