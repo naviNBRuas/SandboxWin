@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate WSB files
+        run: |
+          echo "Validating .wsb files..."
+          for f in *.wsb; do
+            echo "Checking $f"
+            python3 -c "import xml.etree.ElementTree as ET; ET.parse('$f')"
+          done
+
+      - name: Lint batch scripts
+        run: |
+          echo "Linting .cmd scripts in sandScript/..."
+          for f in sandScript/*.cmd; do
+            echo "Checking $f"
+            python3 -c "
+            with open('$f', 'rb') as file:
+                content = file.read()
+                if b'\x00' in content:
+                    print('Error: Null bytes found in $f')
+                    exit(1)
+            "
+          done
